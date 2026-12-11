@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Absensi Guru Kelas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Sistem Absensi Guru Kelas</h1>
+            <p id="tanggal-sekarang"></p>
+        </header>
+
+        <section class="card form-section">
+            <h2>Input Kehadiran</h2>
+            <form id="form-absen">
+                <div class="form-group">
+                    <label for="nama-guru">Nama Guru & Gelar</label>
+                    <input type="text" id="nama-guru" placeholder="Contoh: Budi Santoso, S.Pd." required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="kelas">Wali Kelas</label>
+                        <select id="kelas" required>
+                            <option value="">-- Pilih Kelas --</option>
+                            <option value="Kelas 1">Kelas 1</option>
+                            <option value="Kelas 2">Kelas 2</option>
+                            <option value="Kelas 3">Kelas 3</option>
+                            <option value="Kelas 4">Kelas 4</option>
+                            <option value="Kelas 5">Kelas 5</option>
+                            <option value="Kelas 6">Kelas 6</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="status">Status Kehadiran</label>
+                        <select id="status" required>
+                            <option value="Hadir">Hadir</option>
+                            <option value="Izin">Izin</option>
+                            <option value="Sakit">Sakit</option>
+                            <option value="Dinas Luar">Dinas Luar</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="keterangan">Keterangan (Opsional)</label>
+                    <input type="text" id="keterangan" placeholder="Contoh: Rapat KKG / Tugas Pengganti">
+                </div>
+
+                <button type="submit" class="btn-primary">Simpan Absensi</button>
+            </form>
+        </section>
+
+        <section class="card data-section">
+            <div class="table-header">
+                <h2>Rekap Kehadiran Hari Ini</h2>
+                <div class="action-buttons">
+                    <button id="btn-export" class="btn-success">Unduh CSV (Excel)</button>
+                    <button id="btn-reset" class="btn-danger">Hapus Semua</button>
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Waktu</th>
+                            <th>Nama Guru</th>
+                            <th>Kelas</th>
+                            <th>Status</th>
+                            <th>Keterangan</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabel-body">
+                        <!-- Data akan dimuat otomatis oleh JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
